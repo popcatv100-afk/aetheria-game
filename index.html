@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#111019">
+  <title>ตำนานแห่งเอเธเรีย</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="sigil">✦</div><div><p class="eyebrow">AETHERIA • DARK FANTASY</p><h1>ตำนานแห่งเอเธเรีย</h1><p class="sub">หมอกดำกลืนกินอาณาจักร… ชะตากรรมอยู่ในมือปาร์ตี้ของคุณ</p></div></header>
+    <section id="lobby" class="panel">
+      <h2>เริ่มการผจญภัย</h2>
+      <label>ชื่อตัวละคร<input id="playerName" maxlength="18" placeholder="ใส่ชื่อนักผจญภัย"></label>
+      <label>เลือกอาชีพ<select id="classChoice"><option value="warrior">นักรบ — แข็งแกร่ง HP สูง</option><option value="mage">นักเวท — พลังเวทสูง</option><option value="ranger">นักธนู — สมดุลและแม่นยำ</option><option value="rogue">นักฆ่า — คล่องแคล่ว</option></select></label>
+      <button id="createBtn" class="primary">สร้างห้องใหม่</button>
+      <div class="or">หรือเข้าร่วมกับเพื่อน</div>
+      <label>รหัสห้อง<input id="roomCode" maxlength="5" placeholder="เช่น A7K2P" autocapitalize="characters"></label>
+      <button id="joinBtn">เข้าร่วมห้อง</button>
+      <p id="lobbyError" class="error"></p>
+      <p class="hint">หนึ่งห้องเล่นได้สูงสุด 4 คน • แชร์รหัสห้องให้เพื่อน</p>
+    </section>
+    <section id="game" class="hidden">
+      <div class="roombar panel"><div><small>รหัสห้อง</small><strong id="roomLabel">-----</strong></div><button id="copyBtn" class="small">คัดลอกรหัส</button></div>
+      <div class="columns">
+        <section class="panel">
+          <div class="sectionhead"><h2>ปาร์ตี้นักผจญภัย</h2><span id="count">0/4</span></div>
+          <div id="players" class="players"></div>
+          <h2 class="maptitle">แผนที่ป่าหมอก</h2>
+          <div id="map" class="map"></div>
+          <div class="controls"><button data-move="0,-1">▲</button><div><button data-move="-1,0">◀</button><button data-move="0,1">▼</button><button data-move="1,0">▶</button></div></div>
+          <p class="hint">ใช้ปุ่มลูกศรเพื่อเดินสำรวจ</p>
+        </section>
+        <section class="panel">
+          <h2>บันทึกของ DM</h2><div id="logs" class="logs"></div>
+          <div id="monsterBox" class="monster hidden"></div>
+          <div class="actions"><button id="rollBtn">🎲 ทอย D20</button><button id="attackBtn" class="danger">⚔️ โจมตี</button></div>
+          <button id="startBtn" class="primary full">เริ่มการผจญภัย</button>
+          <p class="hint">ต้นแบบนี้ใช้เหตุการณ์ DM ที่เตรียมไว้ ยังไม่ได้เชื่อม AI สร้างเรื่องสด</p>
+        </section>
+      </div>
+    </section>
+    <footer>ต้นแบบเกมออนไลน์ • รองรับหน้าจอมือถือ • ภาษาไทย</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
